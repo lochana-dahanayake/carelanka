@@ -510,11 +510,12 @@ public sealed class LeaveRequestEndpointTests
         client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(
             "Bearer", CreateToken("ward_nurse", "staff", staffId));
 
+        var startDate = DateOnly.FromDateTime(DateTime.UtcNow.AddDays(30));
         var response = await client.PostAsJsonAsync("/api/me/leave-requests", new CreateLeaveRequest
         {
             Type = LeaveType.Annual,
-            StartDate = new DateOnly(2026, 12, 1),
-            EndDate = new DateOnly(2026, 12, 10),
+            StartDate = startDate,
+            EndDate = startDate.AddDays(9),
             Reason = "Family vacation"
         }, JsonOptions);
 
