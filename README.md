@@ -3,9 +3,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/loch214/carelanka/actions/workflows/ci.yml"><img src="https://github.com/loch214/carelanka/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+  <a href="https://github.com/lochana-dahanayake/carelanka/actions/workflows/ci.yml"><img src="https://github.com/lochana-dahanayake/carelanka/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
   <img src="https://img.shields.io/website?url=https%3A%2F%2Fcarelanka.vercel.app%2F&up_message=online&down_message=offline&label=live%20site" alt="Live site status">
-  <a href="https://github.com/loch214/carelanka/releases/latest"><img src="https://img.shields.io/github/v/release/loch214/carelanka?label=phone%20app" alt="Latest phone app release"></a>
+  <a href="https://github.com/lochana-dahanayake/carelanka/releases/latest"><img src="https://img.shields.io/github/v/release/lochana-dahanayake/carelanka?label=phone%20app" alt="Latest phone app release"></a>
   <br>
   <img src="https://img.shields.io/badge/.NET-8-512BD4?logo=dotnet&logoColor=white" alt=".NET 8">
   <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black" alt="React 19">
@@ -17,7 +17,7 @@
 <p align="center">
   <a href="https://carelanka.vercel.app"><b>🌐 Live site</b></a> &nbsp;·&nbsp;
   <a href="https://carelanka-api.onrender.com/swagger"><b>📖 Server docs</b></a> &nbsp;·&nbsp;
-  <a href="https://github.com/loch214/carelanka/releases/latest"><b>📱 Phone app</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/lochana-dahanayake/carelanka/releases/latest"><b>📱 Phone app</b></a> &nbsp;·&nbsp;
   <a href="#-try-it-in-two-minutes"><b>🔑 Test logins</b></a> &nbsp;·&nbsp;
   <a href="#-run-it-on-your-computer"><b>💻 Run it yourself</b></a>
 </p>
@@ -50,6 +50,19 @@ When each area keeps its own notes, someone always finds out too late.
 | Run it on my computer | [Run it on your computer](#-run-it-on-your-computer) |
 | Understand the design | [How it fits together](#-how-it-fits-together), then [`docs/ADR.md`](docs/ADR.md) |
 | Add something | [`docs/BUILD_PLAN.md`](docs/BUILD_PLAN.md), then the file for your part in [`docs/build/`](docs/build) |
+
+---
+
+## 👀 See it work
+
+A patient with asthma asks for aspirin from their phone. The AI helper reads their record, finds that aspirin makes them wheeze,
+and drafts a warning. **Nothing reaches the patient until a nurse approves it.**
+
+| 1. The nurse checks the AI's draft (website) | 2. The patient gets the approved reply (phone app) |
+| :---: | :---: |
+| <img src="docs/testing/evidence/TC-PAT-80-agent-draft-uses-profile.jpg" alt="The nurse's review screen: the patient's conditions and allergies, the AI's draft reply, and Approve and Reject buttons."> | <img src="docs/testing/evidence/TC-PAT-83-approved-reply-after-restart.jpg" alt="The patient's chat: a request for aspirin, then the reply warning against it, marked as approved by Nurse Amara Perera."> |
+
+<sub>The people and records shown are demo data.</sub>
 
 ---
 
@@ -209,7 +222,7 @@ about 15 quiet minutes waits around a minute while it wakes up. After that it is
 The demo data there gives every role the passwords written in [`docs/seed/`](docs/seed), and the
 step-by-step script is in [`docs/demo/emergency.md`](docs/demo/emergency.md).
 
-**Get the phone app:** download the `.apk` from the [latest release](https://github.com/loch214/carelanka/releases/latest) and open it on an Android phone. Allow installs from unknown sources when asked. If you have version 1.0.0 or 1.0.1 installed, uninstall it first: 1.0.2 is signed with a new key.
+**Get the phone app:** download the `.apk` from the [latest release](https://github.com/lochana-dahanayake/carelanka/releases/latest) and open it on an Android phone. Allow installs from unknown sources when asked. If you have version 1.0.0 or 1.0.1 installed, uninstall it first: 1.0.2 is signed with a new key.
 
 ---
 
@@ -358,7 +371,7 @@ rebuilds when server files changed. Vercel rebuilds the website on every push to
 | :--- | :--- | :--- |
 | Sep to Oct 2026 | One Azure virtual machine (Azure for Students), Docker Compose and Caddy | The graded version. Set up as in [`deploy/README.md`](deploy/README.md) |
 | Oct 2026 | — | The project was graded and the Azure server and its database were deleted |
-| From 18 Oct 2026 | Vercel, Render and Neon, all free plans | Moved to `loch214/carelanka` with full history, a fresh database and new passwords |
+| From 18 Oct 2026 | Vercel, Render and Neon, all free plans | Moved to `lochana-dahanayake/carelanka` with full history, a fresh database and new passwords |
 
 The website on Vercel passes every `/api` request on to the server on Render, so the browser
 only ever talks to one address. `render.yaml` and `web-ui/vercel.json` hold those settings.
@@ -372,6 +385,7 @@ only ever talks to one address. `render.yaml` and `web-ui/vercel.json` hold thos
 - **Phone messages show real text on a locked screen.** That is easy to read for anyone nearby. Setting `Notifications:LockScreenDetail` to `Generic` swaps it for a general sentence.
 - **Not built yet:** email and text-message alerts, browser push, iPhone push messages.
 - **Only the reception demo password is public on the live site.** A local copy seeded from `docs/seed/` uses the shared demo passwords for every role, so change them before pointing it at anything real.
+- **This is a student project, not a medical product.** Do not use it for real patients or real medical decisions.
 
 ---
 
@@ -398,4 +412,6 @@ only ever talks to one address. `render.yaml` and `web-ui/vercel.json` hold thos
 Group project for **SE3090 Software Engineering Frameworks**, Year 3 Semester 1, 2026.
 **Assignment 1: Integrated Full-Stack and Agentic AI Application Development.**
 
-Built by **[Nasrulla Unais](https://github.com/Nasrullaunais)** (Emergency), **[Kaveesha](https://github.com/KaveeshaRajapaksha77)** (Staff), **[Sethmin](https://github.com/IT24100161)** (Equipment) and **[Lochana](https://github.com/loch214)** (Patient).
+Built by **[Nasrulla Unais](https://github.com/Nasrullaunais)** (Emergency), **[Kaveesha](https://github.com/KaveeshaRajapaksha77)** (Staff), **[Sethmin](https://github.com/IT24100161)** (Equipment) and **[Lochana](https://github.com/lochana-dahanayake)** (Patient).
+
+If CareLanka helped you or gave you an idea, a ⭐ helps other people find it.
