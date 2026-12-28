@@ -28,6 +28,8 @@ public enum MessageCode
 
     PasswordChangeRequired,
 
+    DemoAccountPasswordLocked,
+
     BedNumberTaken,
 
     AssetTagTaken,

@@ -24,6 +24,7 @@ public static class MessageCodes
             [MessageCode.UsernameAlreadyTaken] = "cl_err_002",
             [MessageCode.CurrentPasswordIncorrect] = "cl_err_003",
             [MessageCode.PasswordChangeRequired] = "cl_err_004",
+            [MessageCode.DemoAccountPasswordLocked] = "cl_err_005",
             [MessageCode.BedNumberTaken] = "cl_equ_001",
             [MessageCode.AssetTagTaken] = "cl_equ_002",
             [MessageCode.BedOccupied] = "cl_equ_003",

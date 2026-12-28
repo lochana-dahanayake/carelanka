@@ -8,6 +8,7 @@ using CareLanka.Api.Data.Entities.Emergency;
 using CareLanka.Api.Data.Enums;
 using CareLanka.Api.Services.Common;
 using CareLanka.Api.Services.Emergency;
+using CareLanka.Api.Services.Equipment;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Xunit;
@@ -248,7 +249,7 @@ public sealed class DispatchEndpointTests
         using var crew = await ClientAsync(run.CrewEmails[0]);
         await crew.PostAsJsonAsync($"/api/me/dispatches/{dispatchId}/decline", new { reason = "Flat tyre" });
 
-        var today = DateOnly.FromDateTime(DateTime.UtcNow);
+        var today = HospitalTime.Today(DateTimeOffset.UtcNow);
         var inRange = await crew.GetFromJsonAsync<JsonElement>($"/api/me/dispatches/history?from={today:O}&to={today:O}");
         var past = await crew.GetFromJsonAsync<JsonElement>($"/api/me/dispatches/history?to={today.AddDays(-2):O}");
         var backwards = await crew.GetAsync($"/api/me/dispatches/history?from={today:O}&to={today.AddDays(-1):O}");
