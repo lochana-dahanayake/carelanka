@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <a href="https://carelanka.vercel.app"><b>🌐 Live site</b></a> &nbsp;·&nbsp;
+  <a href="https://carelanka-api.onrender.com"><b>🌐 Live site</b></a> &nbsp;·&nbsp;
   <a href="https://carelanka-api.onrender.com/swagger"><b>📖 Server docs</b></a> &nbsp;·&nbsp;
   <a href="https://github.com/lochana-dahanayake/carelanka/releases/latest"><b>📱 Phone app</b></a> &nbsp;·&nbsp;
   <a href="#-try-it-in-two-minutes"><b>🔑 Test logins</b></a> &nbsp;·&nbsp;
@@ -206,7 +206,7 @@ And one helper's whole trip, from a patient's phone to a nurse's screen and back
 
 ## 🔑 Try it in two minutes
 
-**The live site is at <https://carelanka.vercel.app>.** It is filled with demo data.
+**The live site is at <https://carelanka-api.onrender.com>.** It is filled with demo data.
 
 | Sign in as | Where | Email | Password | Try this |
 | :--- | :---: | :--- | :--- | :--- |
