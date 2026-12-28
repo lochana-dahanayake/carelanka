@@ -28,6 +28,7 @@ public sealed class AuthService : IAuthService
     private readonly ILoginThrottle _throttle;
     private readonly ICurrentUser _currentUser;
     private readonly JwtOptions _options;
+    private readonly DemoAccountOptions _demoAccounts;
 
     public AuthService(
         CareLankaDbContext db,
@@ -35,7 +36,8 @@ public sealed class AuthService : IAuthService
         ITokenService tokens,
         ILoginThrottle throttle,
         ICurrentUser currentUser,
-        IOptions<JwtOptions> options)
+        IOptions<JwtOptions> options,
+        IOptions<DemoAccountOptions> demoAccounts)
     {
         _db = db;
         _passwords = passwords;
@@ -43,6 +45,7 @@ public sealed class AuthService : IAuthService
         _throttle = throttle;
         _currentUser = currentUser;
         _options = options.Value;
+        _demoAccounts = demoAccounts.Value;
     }
 
     public async Task<AuthTokens> LoginStaffAsync(StaffLoginRequest request, CancellationToken ct = default)
@@ -189,6 +192,11 @@ public sealed class AuthService : IAuthService
         {
             var staff = await _db.StaffMembers.FirstOrDefaultAsync(s => s.Id == id, ct)
                         ?? throw new UnauthorizedException(MessageCode.NotAuthenticated);
+
+            if (_demoAccounts.Includes(staff.Email))
+            {
+                throw new ForbiddenException(MessageCode.DemoAccountPasswordLocked);
+            }
 
             staff.PasswordHash = ReplacePassword(staff.Email, staff.PasswordHash, request);
         }

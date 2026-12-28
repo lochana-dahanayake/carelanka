@@ -2,6 +2,11 @@ using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
+using CareLanka.Api.Data;
+using CareLanka.Api.Data.Entities.Common;
+using CareLanka.Api.Data.Enums;
+using CareLanka.Api.Services.Common;
+using Microsoft.Extensions.DependencyInjection;
 using Xunit;
 
 namespace CareLanka.Api.Tests;
@@ -107,6 +112,72 @@ public sealed class ChangePasswordEndpointTests
         HttpClient client, string username, string password)
     {
         var login = await client.PostAsJsonAsync("/api/auth/patient/login", new { username, password });
+
+        Assert.Equal(HttpStatusCode.OK, login.StatusCode);
+
+        return await TokensAsync(login);
+    }
+
+    [Theory]
+    [InlineData("staff.jayasuriya@carelanka.lk", StaffRole.GeneralStaff)]
+    [InlineData("nurse.perera@carelanka.lk", StaffRole.WardNurse)]
+    [InlineData("dr.silva@carelanka.lk", StaffRole.Doctor)]
+    [InlineData("duty.rajapaksa@carelanka.lk", StaffRole.DutyManager)]
+    [InlineData("equip.bandara@carelanka.lk", StaffRole.EquipmentManager)]
+    [InlineData("crew.fernando@carelanka.lk", StaffRole.AmbulanceCrew)]
+    public async Task A_published_demo_account_cannot_change_its_password(string email, StaffRole role)
+    {
+        await AddStaffAsync(email, role);
+        using var client = _application.CreateClient();
+        var session = await StaffLoginAsync(client, email, ApiApplication.Password);
+        Authorise(client, session.AccessToken);
+
+        var refused = await ChangeAsync(client, ApiApplication.Password, NewPassword);
+        using var body = await ReadJsonAsync(refused);
+
+        Assert.Equal(HttpStatusCode.Forbidden, refused.StatusCode);
+        Assert.Equal("cl_err_005", body.RootElement.GetProperty("code").GetString());
+        Assert.Equal(HttpStatusCode.OK, (await RefreshAsync(session.RefreshToken)).StatusCode);
+        await StaffLoginAsync(client, email, ApiApplication.Password);
+    }
+
+    [Fact]
+    public async Task Any_other_staff_member_can_still_change_their_password()
+    {
+        var email = $"staff.{Guid.NewGuid():N}@carelanka.invalid";
+        await AddStaffAsync(email, StaffRole.WardNurse);
+        using var client = _application.CreateClient();
+        Authorise(client, (await StaffLoginAsync(client, email, ApiApplication.Password)).AccessToken);
+
+        var changed = await ChangeAsync(client, ApiApplication.Password, NewPassword);
+
+        Assert.Equal(HttpStatusCode.NoContent, changed.StatusCode);
+        await StaffLoginAsync(client, email, NewPassword);
+    }
+
+    private async Task AddStaffAsync(string email, StaffRole role)
+    {
+        using var scope = _application.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<CareLankaDbContext>();
+        var passwords = scope.ServiceProvider.GetRequiredService<IPasswordService>();
+
+        db.StaffMembers.Add(new StaffMember
+        {
+            Id = Guid.NewGuid(),
+            Email = email,
+            PasswordHash = passwords.Hash(ApiApplication.Password),
+            FirstName = "Demo",
+            LastName = "Account",
+            Role = role,
+            IsActive = true
+        });
+        await db.SaveChangesAsync();
+    }
+
+    private static async Task<(string AccessToken, string RefreshToken)> StaffLoginAsync(
+        HttpClient client, string email, string password)
+    {
+        var login = await client.PostAsJsonAsync("/api/auth/login", new { email, password });
 
         Assert.Equal(HttpStatusCode.OK, login.StatusCode);
 
