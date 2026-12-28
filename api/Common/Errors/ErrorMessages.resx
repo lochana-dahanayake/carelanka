@@ -103,6 +103,10 @@
     <value>Choose a new password before continuing.</value>
     <comment>Any route except POST /auth/password, POST /auth/logout, POST /auth/refresh and GET /auth/me, while the access token carries pwd_change. Set when the hospital gives a patient a temporary password; cleared when they choose their own.</comment>
   </data>
+  <data name="cl_err_005" xml:space="preserve">
+    <value>This is a shared demo account, so its password cannot be changed.</value>
+    <comment>POST /auth/password, for the staff logins listed under DemoAccounts:Emails in appsettings.json.</comment>
+  </data>
   <data name="cl_equ_001" xml:space="preserve">
     <value>Bed {0} already exists in that ward.</value>
   </data>

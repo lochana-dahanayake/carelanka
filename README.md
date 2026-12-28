@@ -211,14 +211,20 @@ And one helper's whole trip, from a patient's phone to a nurse's screen and back
 | Sign in as | Where | Email | Password | Try this |
 | :--- | :---: | :--- | :--- | :--- |
 | Reception | 🖥️ | `staff.jayasuriya@carelanka.lk` | `CareLanka#2026` | Register and admit a patient, assign a bed, raise a bill |
+| Ward nurse | 🖥️ | `nurse.perera@carelanka.lk` | `CareLanka#2026` | Admit a patient, assign a bed |
+| Doctor | 🖥️ | `dr.silva@carelanka.lk` | `CareLanka#2026` | Give a clinical clearance |
+| Duty manager | 🖥️ | `duty.rajapaksa@carelanka.lk` | `CareLanka#2026` | Confirm an ambulance |
+| Equipment manager | 🖥️ | `equip.bandara@carelanka.lk` | `CareLanka#2026` | Pharmacy, warnings, lab |
+| Ambulance crew | 📱 | `crew.fernando@carelanka.lk` | `CareLanka#2026` | Open **My run** |
 
-That is the one public login. The other roles have private passwords on the live site.
-What reception can and cannot do is in [`TEST_ACCOUNTS.md`](TEST_ACCOUNTS.md).
+Everyone shares these logins, so their passwords cannot be changed. **Please don't enter real personal
+or medical details.** The administrator login is private. What each role can and cannot do is in
+[`TEST_ACCOUNTS.md`](TEST_ACCOUNTS.md).
 
 **The live server sleeps when nobody uses it.** It runs on a free plan, so the first visit after
 about 15 quiet minutes waits around a minute while it wakes up. After that it is quick.
 
-**To try every role**, including the whole ambulance story, run it on your computer (below).
+**To try the administrator, a patient or the whole ambulance story**, run it on your computer (below).
 The demo data there gives every role the passwords written in [`docs/seed/`](docs/seed), and the
 step-by-step script is in [`docs/demo/emergency.md`](docs/demo/emergency.md).
 
@@ -399,7 +405,7 @@ only ever talks to one address. `render.yaml` and `web-ui/vercel.json` hold thos
 | [`docs/entity_diagram.md`](docs/entity_diagram.md) | Every table and field |
 | [`specs/integration_of_functions.md`](specs/integration_of_functions.md) | Who owns which table, and who may call whom |
 | [`specs/ai-orchestration-workflow.md`](specs/ai-orchestration-workflow.md) | How the AI helpers chain together |
-| [`TEST_ACCOUNTS.md`](TEST_ACCOUNTS.md) | The public demo login and what it can do |
+| [`TEST_ACCOUNTS.md`](TEST_ACCOUNTS.md) | The public demo logins and what each can do |
 | [`STUBS.md`](STUBS.md) | Every fake standing in for unbuilt work |
 | [`CONTEXT.md`](CONTEXT.md) | The hospital words we use, so everyone means the same thing |
 | [`deploy/README.md`](deploy/README.md) | How the first version was hosted on an Azure server |

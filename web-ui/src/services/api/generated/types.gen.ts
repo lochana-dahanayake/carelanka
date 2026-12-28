@@ -4180,6 +4180,10 @@ export type ChangePasswordErrors = {
      */
     401: ProblemDetails;
     /**
+     * Forbidden
+     */
+    403: ProblemDetails;
+    /**
      * Too Many Requests
      */
     429: ProblemDetails;

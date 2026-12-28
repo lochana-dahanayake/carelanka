@@ -289,6 +289,9 @@ paths:
         Also clears `must_change_password`. This is the one useful thing a patient holding a
         temporary password from the hospital can do - see `cl_err_004` in the description
         at the top of this file.
+
+        The shared demo logins published in `TEST_ACCOUNTS.md` cannot change their
+        password: a `403` with `cl_err_005`.
       operationId: changePassword
       requestBody:
         required: true
@@ -303,6 +306,11 @@ paths:
             application/problem+json:
               schema: { $ref: '#/components/schemas/ValidationProblemDetails' }
         '401': { $ref: '#/components/responses/Unauthorized' }
+        '403':
+          description: 'A shared demo account, whose password is locked (`cl_err_005`)'
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/ProblemDetails' }
         '429': { $ref: '#/components/responses/TooManyRequests' }
 
   /auth/me:

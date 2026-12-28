@@ -116,6 +116,10 @@ builder.Services
     .ValidateOnStart();
 
 builder.Services
+    .AddOptions<DemoAccountOptions>()
+    .Bind(builder.Configuration.GetSection(DemoAccountOptions.SectionName));
+
+builder.Services
     .AddOptions<EmergencyOptions>()
     .Bind(builder.Configuration.GetSection(EmergencyOptions.SectionName))
     .Validate(options => options.MinimumReadyCrew > 0,
