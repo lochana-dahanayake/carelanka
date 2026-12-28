@@ -639,6 +639,9 @@ app.UseAuthorization();
 // Liveness only, for the host's health check and uptime monitors: it must answer while the database
 // is asleep or unreachable, which /api/health deliberately does not.
 app.MapGet("/health", () => Results.Ok(new { status = "ok" })).ExcludeFromDescription();
+// Public links open the API first, so visitors see the host's loading page while it wakes up, then
+// land on the website with the server ready. The first allowed origin is the website's address.
+app.MapGet("/", () => Results.Redirect(allowedOrigins[0])).ExcludeFromDescription();
 app.MapControllers();
 app.MapHub<NotificationsHub>(NotificationsHubPath);
 
