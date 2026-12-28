@@ -38,6 +38,22 @@ public sealed class HealthEndpointTests
         Assert.Equal(200, (int)response.StatusCode);
     }
 
+    [Fact]
+    public async Task Root_address_sends_visitors_to_the_website()
+    {
+        using var environment = TestEnvironment.Use();
+        await using var application = new TestApplication(new UnreachableHealthService());
+        using var client = application.CreateClient(new WebApplicationFactoryClientOptions
+        {
+            AllowAutoRedirect = false
+        });
+
+        var response = await client.GetAsync("/");
+
+        Assert.Equal(302, (int)response.StatusCode);
+        Assert.Equal("http://localhost:5174", response.Headers.Location?.OriginalString);
+    }
+
     private sealed class TestApplication(IHealthService? health = null) : WebApplicationFactory<Program>
     {
         protected override void ConfigureWebHost(IWebHostBuilder builder)
